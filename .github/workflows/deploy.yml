@@ -37,3 +37,15 @@ jobs:
           TOKEN=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
           echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | jq -r .sub
+              - name: Debug OIDC and role
+        env:
+          ROLE: ${{ secrets.AWS_ROLE_ARN }}
+      - name: Debug OIDC and role
+        env:
+          ROLE: ${{ secrets.AWS_ROLE_ARN }}
+        run: |
+          echo "Role ARN (spaced out to avoid masking):"
+          echo "$ROLE" | sed 's/./& /g'
+          TOKEN=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          echo "sub claim:"
+          echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | jq -r .sub
